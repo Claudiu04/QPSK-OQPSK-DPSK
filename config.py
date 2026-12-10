@@ -5,7 +5,7 @@ Se modifica DOAR de comun acord (anuntati pe grup inainte).
 import numpy as np
 
 SPS = 8              # esantioane pe simbol; PAR, OQPSK foloseste SPS // 2
-PULSE = "rect"       # "rect" sau "rrc" -> P1 il trece pe "rrc" cand rrc_taps e gata
+PULSE = "rrc"        # "rrc" (implicit) sau "rect"
 ROLLOFF = 0.35       # beta pentru RRC
 SPAN = 8             # lungimea filtrului RRC, in simboluri
 SEED = 42

@@ -2,10 +2,9 @@
 
 PROPRIETAR: Student 1 (Partea 1).
 
-Versiunea de pornire e un PLACEHOLDER functional cu puls dreptunghiular,
-ca ceilalti sa poata lucra din ziua 1. Cand rrc_taps e gata, P1 schimba
-config.PULSE in "rrc". Semnaturile functiilor raman aceleasi, deci nimeni
-altcineva nu trebuie sa modifice nimic.
+Filtrul de formare e ales din config.PULSE: "rrc" (root-raised-cosine) sau
+"rect" (dreptunghiular). Semnaturile functiilor nu depind de alegere, deci
+modemurile nu trebuie modificate cand se schimba pulsul.
 """
 import numpy as np
 
@@ -15,13 +14,25 @@ import config
 def rrc_taps(sps=config.SPS, beta=config.ROLLOFF, span=config.SPAN):
     """Coeficientii filtrului root-raised-cosine, normati la energie unitara.
 
-    TODO P1:
-      - numar impar de coeficienti: span * sps + 1, simetric in jurul lui t = 0
-      - atentie la cele doua puncte unde numitorul formulei devine 0:
-        t = 0 si |t| = T / (4 * beta)
-      - la final: h / sqrt(sum(h**2))
+    span * sps + 1 coeficienti (numar impar), simetrici in jurul lui t = 0.
+    t e masurat in perioade de simbol (T = 1). Formula generala are numitorul 0
+    in doua puncte, unde se folosesc limitele ei:
+        t = 0:             h = 1 - beta + 4*beta/pi
+        |t| = 1/(4*beta):  h = beta/sqrt(2) * ((1 + 2/pi) sin(pi/(4 beta)) + (1 - 2/pi) cos(pi/(4 beta)))
     """
-    raise NotImplementedError("P1: rrc_taps nu e implementat inca")
+    t = np.arange(-span * sps // 2, span * sps // 2 + 1) / sps
+    h = np.empty_like(t)
+    for i, ti in enumerate(t):
+        if np.isclose(ti, 0.0):
+            h[i] = 1 - beta + 4 * beta / np.pi
+        elif beta > 0 and np.isclose(abs(ti), 1 / (4 * beta)):
+            h[i] = beta / np.sqrt(2) * ((1 + 2 / np.pi) * np.sin(np.pi / (4 * beta))
+                                        + (1 - 2 / np.pi) * np.cos(np.pi / (4 * beta)))
+        else:
+            h[i] = (np.sin(np.pi * ti * (1 - beta))
+                    + 4 * beta * ti * np.cos(np.pi * ti * (1 + beta))) \
+                   / (np.pi * ti * (1 - (4 * beta * ti) ** 2))
+    return h / np.sqrt(np.sum(h ** 2))
 
 
 def pulse_taps(sps=config.SPS):
