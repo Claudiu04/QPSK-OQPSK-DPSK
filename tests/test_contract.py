@@ -1,9 +1,7 @@
-"""Testele de acceptare COMUNE: se ruleaza automat pentru fiecare modem din registru.
+"""Testele de acceptare comune: se ruleaza automat pentru fiecare modem din registru.
 
-Un modem e "gata" (poate intra pe main) cand trece toate testele de aici.
-Testele BER depind si de channel.awgn si sim.theory (P4).
-
-Fisier COMUN: nu se slabesc pragurile fara acordul echipei.
+Orice modem nou adaugat in modems/__init__.py trebuie sa treaca toate testele de aici.
+Pragurile nu se slabesc fara o justificare.
 """
 import numpy as np
 import pytest

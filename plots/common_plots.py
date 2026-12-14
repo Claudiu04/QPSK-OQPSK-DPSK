@@ -1,4 +1,4 @@
-"""Graficele comune tuturor modulațiilor (Partea 4).
+"""Graficele comune tuturor modulațiilor.
 
 Fiecare funcție primește `modems`: dict nume -> instanță de Modem (doar
 modemurile funcționale; main.py le filtrează) și calea fișierului PNG.

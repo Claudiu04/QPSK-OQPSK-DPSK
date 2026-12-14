@@ -1,12 +1,12 @@
-"""Punctul de intrare al simulatorului (Partea 4 – integrare).
+"""Punctul de intrare al simulatorului: rulează tot proiectul cap-coadă.
 
     python main.py                 # rulare completă, toate figurile în results/
     python main.py --quick         # rulare rapidă (mai puțini biți), pentru demo/verificare
     python main.py --only QPSK DPSK
     python main.py --no-analysis   # doar BER + graficele comune
 
-Fiecare pas e pus în try/except: o parte neterminată (NotImplementedError)
-este raportată și sărită, fără să le blocheze pe celelalte.
+Fiecare pas e pus în try/except: dacă un pas eșuează (de exemplu un modem
+nou, încă neimplementat), este raportat și sărit, fără să le blocheze pe celelalte.
 """
 import argparse
 import csv

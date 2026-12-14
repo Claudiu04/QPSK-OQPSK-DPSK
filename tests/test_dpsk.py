@@ -1,4 +1,4 @@
-"""Testele proprii ale Partii 3. PROPRIETAR: Student 3.
+"""Testele specifice DPSK.
 
 Loopback-ul, tipurile, energia si BER-ul sunt deja verificate in test_contract.py.
 Aici sunt verificarile specifice DPSK.

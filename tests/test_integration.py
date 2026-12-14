@@ -1,8 +1,8 @@
-"""Testele de integrare. PROPRIETAR: Student 4.
+"""Testele de integrare.
 
 Testele de acceptare pe modem (loopback, tipuri, energie, BER) sunt în
-test_contract.py. Aici se verifică piesele Părții 4 (canal, teorie, motorul
-BER) cu un modem BPSK ideal definit local, independent de P1–P3, plus
+test_contract.py. Aici se verifică piesele comune (canal, teorie, motorul
+BER) cu un modem BPSK ideal definit local, independent de modemurile proiectului, plus
 rularea cap-coadă a lui main.py.
 """
 import numpy as np
@@ -15,7 +15,7 @@ from sim.ber import ber_curve, ber_point, ber_stats
 from sim.theory import ebn0_for_ber, theory_ber
 
 
-# ------------------------------------------------------ B. piesele Părții 4
+# ------------------------------------------------------ B. piesele comune
 class IdealBPSK:
     """Modem de referință minimal: 1 eșantion/simbol, fără filtre."""
     name = "BPSK"
@@ -68,7 +68,7 @@ def test_teorie_valori_din_plan():
     assert np.allclose(theory_ber("DPSK", ebn0), dbpsk, rtol=0.05)
     assert ebn0_for_ber("QPSK", 1e-5) == pytest.approx(9.6, abs=0.05)
     assert ebn0_for_ber("DPSK", 1e-5) == pytest.approx(10.3, abs=0.05)
-    # DQPSK (bonus P3): ~2.3 dB penalizare față de QPSK la 1e-5
+    # DQPSK (referință teoretică): ~2.3 dB penalizare față de QPSK la 1e-5
     pen = ebn0_for_ber("DQPSK", 1e-5) - ebn0_for_ber("QPSK", 1e-5)
     assert pen == pytest.approx(2.3, abs=0.2)
 

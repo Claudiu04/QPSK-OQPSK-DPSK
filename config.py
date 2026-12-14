@@ -1,6 +1,6 @@
 """Parametri comuni ai simulatorului.
 
-Se modifica DOAR de comun acord (anuntati pe grup inainte).
+Toate modulele citesc valorile de aici; o schimbare afecteaza tot proiectul.
 """
 import numpy as np
 

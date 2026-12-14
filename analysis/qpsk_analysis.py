@@ -1,13 +1,13 @@
-"""Analizele specifice Partii 1 (QPSK + filtrul RRC). PROPRIETAR: Student 1.
+"""Analizele specifice QPSK si filtrului RRC.
 
 Genereaza in out_dir:
   qpsk_ochi.png               - diagrama ochi pe I: rect, RRC fara filtru adaptat, RRC cu filtru adaptat
   qpsk_psd.png                - spectrul semnalului: rect vs RRC cu beta = 0.2 / 0.35 / 0.5
   qpsk_gray_vs_natural.png    - bonus: BER cu mapare Gray vs mapare binara naturala
 
-Primele doua figuri depind doar de codul Partii 1, deci merg imediat.
-A treia are nevoie de canal (P4); pana atunci e sarita, iar run() semnaleaza
-NotImplementedError la final, ca main.py sa o raporteze ca neterminata.
+Primele doua figuri nu au nevoie de canal; a treia foloseste channel.awgn si
+sim.theory. Daca una dintre figuri nu poate fi generata, celelalte se genereaza
+totusi, iar run() semnaleaza la final care a fost sarita.
 
 Rulare separata (din radacina repo-ului):  python -m analysis.qpsk_analysis
 """
@@ -131,7 +131,7 @@ def _demapare_naturala(z):
 
 
 def _ber_mapare(mapare, demapare, ebn0_db, rng, n_bits):
-    from channel import channel                       # P4: importat aici, ca figurile 1-2 sa mearga fara el
+    from channel import channel                       # importat aici, ca figurile 1-2 sa nu depinda de canal
     b = rng.integers(0, 2, n_bits, dtype=np.uint8)
     tx = dsp.tx_filter(mapare(b))
     y = dsp.matched_filter(channel.awgn(tx, ebn0_db, n_bits, rng))
@@ -141,7 +141,7 @@ def _ber_mapare(mapare, demapare, ebn0_db, rng, n_bits):
 
 
 def fig_gray_vs_natural(out_dir, n_bits=1_000_000):
-    from sim.theory import theory_ber                 # P4
+    from sim.theory import theory_ber
     m = QPSKModem()
     eb = config.EBN0_DB
     gray_demap = lambda z: np.column_stack([z.real < 0, z.imag < 0]).astype(np.uint8).ravel()
@@ -175,7 +175,7 @@ def run(out_dir):
             print(f"  [QPSK] {f(out_dir).name}")
         except NotImplementedError:
             sarite.append(f.__name__)
-            print(f"  [QPSK] {f.__name__} sarita: depinde de o parte neterminata (canal / teorie)")
+            print(f"  [QPSK] {f.__name__} sarita: canalul sau teoria nu sunt disponibile")
     if sarite:
         raise NotImplementedError(f"figuri sarite: {', '.join(sarite)}")
 

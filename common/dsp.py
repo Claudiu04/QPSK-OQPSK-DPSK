@@ -1,7 +1,5 @@
 """Functii DSP comune (filtrare TX / filtru adaptat).
 
-PROPRIETAR: Student 1 (Partea 1).
-
 Filtrul de formare e ales din config.PULSE: "rrc" (root-raised-cosine) sau
 "rect" (dreptunghiular). Semnaturile functiilor nu depind de alegere, deci
 modemurile nu trebuie modificate cand se schimba pulsul.

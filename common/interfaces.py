@@ -1,7 +1,7 @@
-"""CONTRACTUL comun pe care il respecta toate modemurile.
+"""Interfata comuna pe care o respecta toate modemurile.
 
-Nu se modifica fara acordul tuturor: main.py, simularea si testele
-se bazeaza exact pe aceste semnaturi.
+main.py, simularea si testele se bazeaza exact pe aceste semnaturi, deci orice
+modem care le respecta poate fi adaugat fara alte modificari.
 """
 from abc import ABC, abstractmethod
 

@@ -1,7 +1,5 @@
 """QPSK cu mapare Gray.
 
-PROPRIETAR: Student 1 (Partea 1).
-
 Fiecare pereche de biti (b_I, b_Q) devine un simbol complex:
     b_I decide semnul componentei I, b_Q decide semnul componentei Q
     0 -> +1, 1 -> -1, iar totul se imparte la sqrt(2) ca energia simbolului sa fie 1.

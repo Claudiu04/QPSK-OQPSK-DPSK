@@ -1,4 +1,4 @@
-"""Modelul de canal (Partea 4): AWGN complex + offset de fază / frecvență.
+"""Modelul de canal: AWGN complex + offset de fază / frecvență.
 
 Toate funcțiile lucrează pe semnalul complex în banda de bază, cu sps
 eșantioane pe simbol, exact cum îl întoarce Modem.modulate().

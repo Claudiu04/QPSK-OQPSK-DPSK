@@ -1,8 +1,8 @@
-"""Motorul de simulare Monte Carlo pentru BER (Partea 4).
+"""Motorul de simulare Monte Carlo pentru BER.
 
 Semnăturile din contract (ber_point, ber_curve) sunt păstrate exact;
-parametrii în plus au valori implicite, deci apelurile din analizele
-P1–P3 merg neschimbate.
+parametrii în plus au valori implicite, deci apelurile din analize
+merg neschimbate.
 """
 import numpy as np
 
@@ -78,7 +78,7 @@ def ber_curve(modem, ebn0_db_list=config.EBN0_DB, phase_deg=0.0,
 
 
 def ber_vs_phase(modem, phases_deg, ebn0_db=8.0, seed=config.SEED, **kwargs):
-    """BER în funcție de offset-ul de fază, la Eb/N0 fix (util pentru P3)."""
+    """BER în funcție de offset-ul de fază, la Eb/N0 fix (folosit în analiza DPSK)."""
     rng = np.random.default_rng(seed)
     return np.array([ber_point(modem, ebn0_db, phase_deg=p, rng=rng, **kwargs)
                      for p in phases_deg])

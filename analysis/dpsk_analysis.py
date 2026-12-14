@@ -1,13 +1,10 @@
-"""Analizele specifice Partii 3 (DPSK). PROPRIETAR: Student 3.
+"""Analizele specifice DPSK.
 
 Genereaza in out_dir:
   dpsk_constelatie_offset.png  - de ce rotatia de faza nu conteaza: r_k rotit vs z_k
   dpsk_ber_vs_faza.png         - BER vs offset constant de faza, QPSK vs DPSK
   dpsk_offset_frecventa.png    - BER vs Eb/N0 cu offset de frecventa, QPSK vs DPSK
   dpsk_penalizare.png          - cat costa DPSK fata de QPSK coerent (dB la BER 1e-5)
-
-Depinde de: QPSK (P1), channel + sim (P4). Pana le urca ei, run() da NotImplementedError,
-iar main.py o raporteaza ca "neimplementat".
 
 Rulare separata (din radacina repo-ului):  python -m analysis.dpsk_analysis
 """

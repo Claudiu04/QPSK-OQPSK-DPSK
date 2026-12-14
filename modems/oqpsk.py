@@ -1,7 +1,9 @@
-
 """OQPSK: QPSK cu componenta Q intarziata cu T/2.
 
-PROPRIETAR: Student 2 (Partea 2).
+Maparea e aceeasi ca la QPSK (Gray), dar componenta Q este decalata cu o
+jumatate de simbol (SPS // 2 esantioane). Astfel I si Q nu se schimba niciodata
+in acelasi moment: faza sare cu cel mult 90 de grade, iar anvelopa semnalului
+filtrat nu mai trece prin zero. BER-ul ramane acelasi ca la QPSK.
 """
 
 import numpy as np

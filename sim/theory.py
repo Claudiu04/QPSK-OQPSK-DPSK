@@ -1,8 +1,8 @@
-"""Curbele teoretice BER pe bit, în AWGN (Partea 4).
+"""Curbele teoretice BER pe bit, în AWGN.
 
 QPSK = OQPSK = BPSK:  Pb = Q(sqrt(2 Eb/N0)) = 1/2 erfc(sqrt(Eb/N0))
 DBPSK (DPSK):         Pb = 1/2 exp(-Eb/N0)
-DQPSK, Gray (bonus P3): Pb = Q1(a, b) - 1/2 I0(a b) exp(-(a^2 + b^2)/2),
+DQPSK, Gray (referință): Pb = Q1(a, b) - 1/2 I0(a b) exp(-(a^2 + b^2)/2),
     a = sqrt(2 γb (1 - 1/√2)),  b = sqrt(2 γb (1 + 1/√2))
 """
 import numpy as np

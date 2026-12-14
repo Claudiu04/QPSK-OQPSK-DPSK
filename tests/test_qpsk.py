@@ -1,4 +1,4 @@
-"""Testele proprii ale Partii 1. PROPRIETAR: Student 1.
+"""Testele specifice QPSK si filtrului RRC.
 
 Loopback-ul, tipurile, energia si BER-ul sunt deja verificate in test_contract.py.
 Aici sunt verificarile specifice: filtrul RRC si maparea Gray.

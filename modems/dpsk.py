@@ -1,7 +1,5 @@
 """DPSK (DBPSK, 1 bit/simbol) cu detectie diferentiala.
 
-PROPRIETAR: Student 3 (Partea 3).
-
 Ideea: informatia nu sta in faza absoluta a simbolului, ci in DIFERENTA de faza
 dintre doua simboluri consecutive:
     bit 0 -> faza ramane la fel  ("tine-o inainte")
